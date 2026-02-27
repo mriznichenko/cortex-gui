@@ -3,7 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const tSlider = document.getElementById('temp');
+    const tVal = document.getElementById('t-val');
+
+    tSlider.oninput = () => tVal.innerText = tSlider.value;
+
+    document.getElementById('save').onclick = () => {
+        const data = { temperature: parseFloat(tSlider.value) };
+        // Цей метод надійніший для Inline-кнопок
+        tg.sendData(JSON.stringify(data));
+        // Якщо не спрацює sendData, додамо примусове закриття для тесту
+        tg.close();
+    };
+</script>
+
     <style>
         :root {
             --bg: var(--tg-theme-bg-color, #1a1a1a);
