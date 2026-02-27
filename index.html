@@ -2,25 +2,8 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-
-    const tSlider = document.getElementById('temp');
-    const tVal = document.getElementById('t-val');
-
-    tSlider.oninput = () => tVal.innerText = tSlider.value;
-
-    document.getElementById('save').onclick = () => {
-        const data = { temperature: parseFloat(tSlider.value) };
-        // Цей метод надійніший для Inline-кнопок
-        tg.sendData(JSON.stringify(data));
-        // Якщо не спрацює sendData, додамо примусове закриття для тесту
-        tg.close();
-    };
-</script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         :root {
             --bg: var(--tg-theme-bg-color, #1a1a1a);
@@ -38,6 +21,7 @@
             display: flex;
             flex-direction: column;
             gap: 20px;
+            overflow: hidden;
         }
         .card {
             background: rgba(255, 255, 255, 0.05);
@@ -46,16 +30,17 @@
         }
         label { display: block; margin-bottom: 10px; font-weight: bold; }
         input[type=range] { width: 100%; cursor: pointer; }
-        .val { color: var(--hint); float: right; }
+        .val { color: var(--hint); float: right; font-size: 1.2em; }
         .btn {
             background-color: var(--btn);
             color: var(--btn-text);
             border: none;
-            padding: 15px;
-            border-radius: 10px;
+            padding: 18px;
+            border-radius: 12px;
             font-weight: bold;
             font-size: 16px;
             cursor: pointer;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -69,16 +54,23 @@
 
     <script>
         const tg = window.Telegram.WebApp;
+        tg.ready(); // Повідомляємо ТГ, що додаток готовий
         tg.expand();
 
         const tSlider = document.getElementById('temp');
         const tVal = document.getElementById('t-val');
+        const saveBtn = document.getElementById('save');
 
-        tSlider.oninput = () => tVal.innerText = tSlider.value;
+        // Оновлення цифри при русі
+        tSlider.addEventListener('input', () => {
+            tVal.innerText = tSlider.value;
+        });
 
-        document.getElementById('save').onclick = () => {
+        // Відправка даних
+        saveBtn.onclick = () => {
             const data = { temperature: parseFloat(tSlider.value) };
-            tg.sendData(JSON.stringify(data));
+            tg.sendData(JSON.stringify(data)); // Надіслати дані боту
+            tg.close(); // Закрити вікно
         };
     </script>
 </body>
